@@ -1,9 +1,11 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @custom-variant light (&:where(.light-theme, .light-theme *));
 
 @layer base {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     box-sizing: border-box;
   }
 
@@ -13,7 +15,10 @@
     font-size: 16px;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     margin: 0;
     line-height: 1.2;
   }
@@ -24,7 +29,7 @@
     -webkit-appearance: none;
   }
 
-  input[type=number] {
+  input[type='number'] {
     -moz-appearance: textfield;
   }
 }
@@ -87,7 +92,11 @@
 
   .upload-bar-fill {
     @apply block h-full rounded-[10px] transition-[width] duration-300 ease-out;
-    background: linear-gradient(90deg, var(--upload-bar-color), color-mix(in srgb, var(--upload-bar-color) 58%, white));
+    background: linear-gradient(
+      90deg,
+      var(--upload-bar-color),
+      color-mix(in srgb, var(--upload-bar-color) 58%, white)
+    );
   }
 
   .upload-bar-fill--visible {
@@ -116,7 +125,11 @@
 
   .bar-fill {
     @apply block h-full min-w-0 rounded-[10px] transition-[width,opacity] duration-300 ease-out max-[719px]:rounded-lg;
-    background: linear-gradient(90deg, var(--bar-color), color-mix(in srgb, var(--bar-color) 58%, white));
+    background: linear-gradient(
+      90deg,
+      var(--bar-color),
+      color-mix(in srgb, var(--bar-color) 58%, white)
+    );
   }
 
   .bar-value {

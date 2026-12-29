@@ -6,12 +6,22 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint --deny-warnings",
+    "types": "astro sync && tsrs --noEmit --runExternalCode",
+    "test": "node --test",
+    "check": "pnpm format:check && pnpm lint && pnpm types && pnpm test && pnpm build"
   },
   "devDependencies": {
+    "@astrojs/ts-content-mapper": "^0.2.1",
     "@tailwindcss/vite": "^4.0.0",
     "astro": "^6.2.1",
-    "tailwindcss": "^4.0.0"
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
+    "tailwindcss": "^4.0.0",
+    "tsrs": "^7.1.0"
   },
   "packageManager": "pnpm@11.21.0"
 }

@@ -7,8 +7,16 @@ import { cameras } from '../data/cameras.js';
   let toastTimeoutId = null;
 
   const chartColors = [
-    'var(--color-indigo-500)', 'var(--color-amber-500)', 'var(--color-emerald-500)', 'var(--color-rose-500)', 'var(--color-violet-500)',
-    'var(--color-pink-500)', 'var(--color-teal-500)', 'var(--color-orange-500)', 'var(--color-cyan-500)', 'var(--color-lime-500)',
+    'var(--color-indigo-500)',
+    'var(--color-amber-500)',
+    'var(--color-emerald-500)',
+    'var(--color-rose-500)',
+    'var(--color-violet-500)',
+    'var(--color-pink-500)',
+    'var(--color-teal-500)',
+    'var(--color-orange-500)',
+    'var(--color-cyan-500)',
+    'var(--color-lime-500)',
   ];
   const uploadEfficiency = 0.85;
 
@@ -54,13 +62,39 @@ import { cameras } from '../data/cameras.js';
   };
 
   const required = [
-    'hoursEl', 'minutesEl', 'secondsEl', 'costPerTBEl', 'availableStorageEl',
-    'customSpeedEl', 'uploadEffectiveSpeedEl', 'totalDurationEl', 'profileCountEl',
-    'container', 'profilesEmptyEl', 'barChart', 'uploadChart', 'themeToggle',
-    'shareConfigBtn', 'toastEl', 'cameraSelect', 'codecSelect', 'addCameraBtn',
-    'modeCameraBtn', 'modeManualBtn', 'cameraMode', 'manualMode', 'manualNameEl',
-    'manualBitrateEl', 'manualValidationEl', 'addManualBtn', 'clearAllBtn', 'comparisonSection',
-    'chartSection', 'uploadSection', 'yieldSection', 'yieldStorageLabel',
+    'hoursEl',
+    'minutesEl',
+    'secondsEl',
+    'costPerTBEl',
+    'availableStorageEl',
+    'customSpeedEl',
+    'uploadEffectiveSpeedEl',
+    'totalDurationEl',
+    'profileCountEl',
+    'container',
+    'profilesEmptyEl',
+    'barChart',
+    'uploadChart',
+    'themeToggle',
+    'shareConfigBtn',
+    'toastEl',
+    'cameraSelect',
+    'codecSelect',
+    'addCameraBtn',
+    'modeCameraBtn',
+    'modeManualBtn',
+    'cameraMode',
+    'manualMode',
+    'manualNameEl',
+    'manualBitrateEl',
+    'manualValidationEl',
+    'addManualBtn',
+    'clearAllBtn',
+    'comparisonSection',
+    'chartSection',
+    'uploadSection',
+    'yieldSection',
+    'yieldStorageLabel',
     'capacityResults',
   ];
 
@@ -93,7 +127,6 @@ import { cameras } from '../data/cameras.js';
     modeCameraBtn,
     modeManualBtn,
     cameraMode,
-    manualMode,
     manualNameEl,
     manualBitrateEl,
     manualValidationEl,
@@ -180,7 +213,11 @@ import { cameras } from '../data/cameras.js';
 
     if (!Number.isFinite(rawBitrate) || rawBitrate <= 0) {
       setInputInvalid(manualBitrateEl, true);
-      setMessage(manualValidationEl, 'Enter a bitrate greater than 0 Mbps before adding the profile.', 'error');
+      setMessage(
+        manualValidationEl,
+        'Enter a bitrate greater than 0 Mbps before adding the profile.',
+        'error',
+      );
       return null;
     }
 
@@ -190,7 +227,7 @@ import { cameras } from '../data/cameras.js';
       rawName
         ? 'Ready to add. You can still rename and fine-tune it in the comparison table.'
         : 'Name is optional. A default label will be generated when you add the profile.',
-      'success'
+      'success',
     );
 
     return {
@@ -280,7 +317,9 @@ import { cameras } from '../data/cameras.js';
   function formatUploadSpeed(speedMbps) {
     const value = speedMbps >= 1000 ? speedMbps / 1000 : speedMbps;
     const unit = speedMbps >= 1000 ? 'Gbps' : 'Mbps';
-    const formatted = Number.isInteger(value) ? String(value) : value.toFixed(2).replace(/\.?0+$/, '');
+    const formatted = Number.isInteger(value)
+      ? String(value)
+      : value.toFixed(2).replace(/\.?0+$/, '');
     return `${formatted} ${unit}`;
   }
 
@@ -320,7 +359,7 @@ import { cameras } from '../data/cameras.js';
   function isEditingProfileTable() {
     return Boolean(
       document.activeElement?.closest?.('#profilesContainer') &&
-      document.activeElement?.matches?.('.profile-name-input, .bitrate-input')
+      document.activeElement?.matches?.('.profile-name-input, .bitrate-input'),
     );
   }
 
@@ -496,9 +535,17 @@ import { cameras } from '../data/cameras.js';
     yieldStorageLabel.textContent = `${storageGB} GB`;
 
     if (seconds === 0) {
-      setMessage(profilesEmptyEl, 'Set a duration above 0 seconds to generate file sizes, upload times, and storage yield.', 'warning');
+      setMessage(
+        profilesEmptyEl,
+        'Set a duration above 0 seconds to generate file sizes, upload times, and storage yield.',
+        'warning',
+      );
     } else if (profiles.size === 0) {
-      setMessage(profilesEmptyEl, 'No profiles yet. Add a bitrate profile or use the starter set to compare file size, upload time, and storage yield.', 'info');
+      setMessage(
+        profilesEmptyEl,
+        'No profiles yet. Add a bitrate profile or use the starter set to compare file size, upload time, and storage yield.',
+        'info',
+      );
     } else {
       setMessage(profilesEmptyEl, '', 'info');
     }
@@ -552,22 +599,25 @@ import { cameras } from '../data/cameras.js';
         diffEl.textContent = 'Baseline';
         diffEl.dataset.trend = 'neutral';
       } else {
-        diffEl.textContent = seconds > 0 ? `${diffSign}${diffPercent.toFixed(0)}% · ${ratio.toFixed(2)}x` : '--';
+        diffEl.textContent =
+          seconds > 0 ? `${diffSign}${diffPercent.toFixed(0)}% · ${ratio.toFixed(2)}x` : '--';
         diffEl.dataset.trend = diffPercent <= 0 ? 'positive' : 'negative';
       }
     });
 
     const maxSize = Math.max(...entries.map((entry) => entry.size), 0.001);
-    barChart.innerHTML = entries.map((entry) => {
-      const pct = Math.max(3, (entry.size / maxSize) * 100);
-      return `<div class="bar-row">
+    barChart.innerHTML = entries
+      .map((entry) => {
+        const pct = Math.max(3, (entry.size / maxSize) * 100);
+        return `<div class="bar-row">
         <div class="bar-label">${escapeHtml(entry.label)}</div>
         <div class="bar-track">
           <div class="bar-fill" style="width:${pct}%;--bar-color:${entry.color}" aria-hidden="true"></div>
         </div>
         <div class="bar-value">${seconds > 0 ? formatSize(entry.size) : 'Set duration'}</div>
       </div>`;
-    }).join('');
+      })
+      .join('');
 
     const uploadEntries = entries.map((entry) => ({
       ...entry,
@@ -576,13 +626,14 @@ import { cameras } from '../data/cameras.js';
     const maxUploadTime = Math.max(...uploadEntries.map((entry) => entry.uploadTime), 0.001);
 
     uploadChart.innerHTML = entries.length
-      ? uploadEntries.map((entry) => {
-        const pct = seconds > 0 ? getUploadBarPercent(entry.uploadTime, maxUploadTime) : 0;
-        const timeLabel = seconds > 0 ? formatDuration(entry.uploadTime) : 'Set duration';
-        const bitrateLabel = createBitrateLabel(entry.bitrate);
-        const showBitrate = entry.label.trim().toLowerCase() !== bitrateLabel.toLowerCase();
-        const ariaLabel = `${entry.label}, ${createBitrateLabel(entry.bitrate)}, uploads in ${timeLabel} at ${formatUploadSpeed(customSpeed)} advertised upload speed`;
-        return `<div class="upload-bar-row" aria-label="${escapeHtml(ariaLabel)}" title="${escapeHtml(ariaLabel)}">
+      ? uploadEntries
+          .map((entry) => {
+            const pct = seconds > 0 ? getUploadBarPercent(entry.uploadTime, maxUploadTime) : 0;
+            const timeLabel = seconds > 0 ? formatDuration(entry.uploadTime) : 'Set duration';
+            const bitrateLabel = createBitrateLabel(entry.bitrate);
+            const showBitrate = entry.label.trim().toLowerCase() !== bitrateLabel.toLowerCase();
+            const ariaLabel = `${entry.label}, ${createBitrateLabel(entry.bitrate)}, uploads in ${timeLabel} at ${formatUploadSpeed(customSpeed)} advertised upload speed`;
+            return `<div class="upload-bar-row" aria-label="${escapeHtml(ariaLabel)}" title="${escapeHtml(ariaLabel)}">
           <span class="upload-bar-profile" title="${escapeHtml(entry.label)}">
             <span class="upload-bar-name">${escapeHtml(entry.label)}</span>
             ${showBitrate ? `<span class="upload-bar-bitrate">${escapeHtml(bitrateLabel)}</span>` : ''}
@@ -592,21 +643,24 @@ import { cameras } from '../data/cameras.js';
           </span>
           <span class="upload-bar-time">${escapeHtml(timeLabel)}</span>
         </div>`;
-      }).join('')
+          })
+          .join('')
       : `<div class="upload-empty">Add profiles to see upload estimates.</div>`;
 
-    capacityResults.innerHTML = entries.map((entry) => {
-      const recSec = entry.bitrate > 0 ? (storageGB * 8 * 1e9) / (entry.bitrate * 1e6) : 0;
-      const bitrateLabel = createBitrateLabel(entry.bitrate);
-      const showBitrate = entry.label.trim().toLowerCase() !== bitrateLabel.toLowerCase();
-      return `<div class="flex items-center justify-between gap-3 rounded-xl bg-zinc-800 px-3 py-2.5 text-xs light:bg-zinc-100">
+    capacityResults.innerHTML = entries
+      .map((entry) => {
+        const recSec = entry.bitrate > 0 ? (storageGB * 8 * 1e9) / (entry.bitrate * 1e6) : 0;
+        const bitrateLabel = createBitrateLabel(entry.bitrate);
+        const showBitrate = entry.label.trim().toLowerCase() !== bitrateLabel.toLowerCase();
+        return `<div class="flex items-center justify-between gap-3 rounded-xl bg-zinc-800 px-3 py-2.5 text-xs light:bg-zinc-100">
         <div class="min-w-0">
           <span class="block truncate text-zinc-300 light:text-zinc-700">${escapeHtml(entry.label)}</span>
           ${showBitrate ? `<span class="mt-0.5 block text-[11px] text-zinc-500 light:text-zinc-500">${escapeHtml(bitrateLabel)}</span>` : ''}
         </div>
         <span class="shrink-0 font-bold tabular-nums text-indigo-300 light:text-indigo-600">${storageGB > 0 ? formatDuration(recSec) : 'Add storage'}</span>
       </div>`;
-    }).join('');
+      })
+      .join('');
   }
 
   function saveState() {
@@ -644,7 +698,9 @@ import { cameras } from '../data/cameras.js';
 
     state.profiles.forEach((profile) => {
       const name = encodeURIComponent(profile.name).replace(/\|/g, '%7C').replace(/,/g, '%2C');
-      parts.push(`${profile.bitrate},${profile.cameraId || ''},${profile.codecIndex ?? ''},${name}`);
+      parts.push(
+        `${profile.bitrate},${profile.cameraId || ''},${profile.codecIndex ?? ''},${name}`,
+      );
     });
 
     return btoa(unescape(encodeURIComponent(parts.join('|'))));
@@ -674,7 +730,7 @@ import { cameras } from '../data/cameras.js';
           profile.bitrate,
           profile.name,
           profile.cameraId || null,
-          profile.codecIndex ?? null
+          profile.codecIndex ?? null,
         );
       });
     }
@@ -841,7 +897,12 @@ import { cameras } from '../data/cameras.js';
     const codec = camera.codecs[codecIndex];
     if (!codec) return;
 
-    addProfile(codec.bitrate, `${camera.brand} ${camera.model} - ${codec.name}`, camera.id, codecIndex);
+    addProfile(
+      codec.bitrate,
+      `${camera.brand} ${camera.model} - ${codec.name}`,
+      camera.id,
+      codecIndex,
+    );
     cameraSelect.value = '';
     codecSelect.value = '';
     hide(codecSelect);
@@ -855,9 +916,17 @@ import { cameras } from '../data/cameras.js';
       manualBitrateEl.value = String(bitrate);
       updateChipState(bitrate);
       if (addStarterProfile(bitrate)) {
-        setMessage(manualValidationEl, `${createBitrateLabel(bitrate)} added. Add more options or edit the row below.`, 'success');
+        setMessage(
+          manualValidationEl,
+          `${createBitrateLabel(bitrate)} added. Add more options or edit the row below.`,
+          'success',
+        );
       } else {
-        setMessage(manualValidationEl, `${createBitrateLabel(bitrate)} is already in the comparison table.`, 'info');
+        setMessage(
+          manualValidationEl,
+          `${createBitrateLabel(bitrate)} is already in the comparison table.`,
+          'info',
+        );
       }
     });
   });
@@ -873,7 +942,7 @@ import { cameras } from '../data/cameras.js';
       addedCount > 0
         ? 'Starter set added. Compare the rows below or tune any bitrate inline.'
         : 'Starter set is already in the comparison table.',
-      addedCount > 0 ? 'success' : 'info'
+      addedCount > 0 ? 'success' : 'info',
     );
   });
 
@@ -919,7 +988,11 @@ import { cameras } from '../data/cameras.js';
     addProfile(bitrate, name);
     manualNameEl.value = '';
     updateChipState(bitrate);
-    setMessage(manualValidationEl, 'Profile added. You can keep adding options or edit the new row below.', 'success');
+    setMessage(
+      manualValidationEl,
+      'Profile added. You can keep adding options or edit the new row below.',
+      'success',
+    );
   });
 
   clearAllBtn.addEventListener('click', () => {
@@ -929,23 +1002,28 @@ import { cameras } from '../data/cameras.js';
     saveState();
   });
 
-  [hoursEl, minutesEl, secondsEl, costPerTBEl, availableStorageEl, customSpeedEl]
-    .forEach((el) => el.addEventListener('input', () => {
+  [hoursEl, minutesEl, secondsEl, costPerTBEl, availableStorageEl, customSpeedEl].forEach((el) =>
+    el.addEventListener('input', () => {
       recalc();
       saveState();
-    }));
+    }),
+  );
 
-  [hoursEl, minutesEl, secondsEl].forEach((el) => el.addEventListener('blur', () => {
-    clampWholeNumberInput(el);
-    recalc();
-    saveState();
-  }));
+  [hoursEl, minutesEl, secondsEl].forEach((el) =>
+    el.addEventListener('blur', () => {
+      clampWholeNumberInput(el);
+      recalc();
+      saveState();
+    }),
+  );
 
-  [costPerTBEl, availableStorageEl].forEach((el) => el.addEventListener('blur', () => {
-    sanitizeDecimalInput(el, 0, 0);
-    recalc();
-    saveState();
-  }));
+  [costPerTBEl, availableStorageEl].forEach((el) =>
+    el.addEventListener('blur', () => {
+      sanitizeDecimalInput(el, 0, 0);
+      recalc();
+      saveState();
+    }),
+  );
 
   customSpeedEl.addEventListener('blur', () => {
     sanitizeDecimalInput(customSpeedEl, 50, 1);
@@ -969,7 +1047,7 @@ import { cameras } from '../data/cameras.js';
 
   applyTheme(
     localStorage.getItem('vbc-theme') ||
-    (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+      (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'),
   );
 
   populateCameraSelect();
