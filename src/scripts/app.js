@@ -93,7 +93,6 @@ import { cameras } from '../data/cameras.js';
     modeCameraBtn,
     modeManualBtn,
     cameraMode,
-    manualMode,
     manualNameEl,
     manualBitrateEl,
     manualValidationEl,
