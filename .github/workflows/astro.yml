@@ -2,6 +2,7 @@
 #
 # To get started with Astro see: https://docs.astro.build/en/getting-started/
 #
+# Pull requests run the check and the exact Pages build, but never deploy.
 name: Deploy Astro site to Pages
 
 on:
@@ -9,20 +10,18 @@ on:
   push:
     branches: ['main']
 
+  pull_request:
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+# One run per ref. Deploys from main queue and are never cancelled; a new push to a PR cancels its old run.
 concurrency:
-  group: 'pages'
-  cancel-in-progress: false
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   BUILD_PATH: '.' # default value when not using subfolders
@@ -30,8 +29,11 @@ env:
 
 jobs:
   build:
-    name: Build
+    name: Check and build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -49,6 +51,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
         working-directory: ${{ env.BUILD_PATH }}
+      - name: Check
+        run: pnpm check
+        working-directory: ${{ env.BUILD_PATH }}
       - name: Build with Astro
         run: |
           pnpm exec astro build \
@@ -65,6 +70,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     needs: build
+    if: github.event_name != 'pull_request'
+    permissions:
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     name: Deploy
     steps:
