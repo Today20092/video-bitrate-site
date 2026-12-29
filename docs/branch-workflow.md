@@ -15,11 +15,11 @@ Fetch before choosing a base. Use `git pull --ff-only` to advance a local `main`
 
 ## What runs where
 
-| Event | Effect |
-| --- | --- |
-| Pull request | Nothing runs |
+| Event                   | Effect                                                              |
+| ----------------------- | ------------------------------------------------------------------- |
+| Pull request            | Nothing runs                                                        |
 | Push or merge to `main` | [Pages workflow](../.github/workflows/astro.yml) builds and deploys |
-| Manual dispatch | Builds and deploys |
+| Manual dispatch         | Builds and deploys                                                  |
 
 ## Repository controls
 

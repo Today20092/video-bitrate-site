@@ -36,23 +36,29 @@ A modern video bitrate calculator built with Astro, Tailwind CSS, and vanilla Ja
 ## Development
 
 ### Install Dependencies
+
 ```bash
 pnpm install
 ```
 
 ### Local Development
+
 ```bash
 pnpm run dev
 ```
+
 Opens dev server at `http://localhost:3000`
 
 ### Build for Production
+
 ```bash
 pnpm run build
 ```
+
 Generates static site in `dist/` folder
 
 ### Preview Build
+
 ```bash
 pnpm run preview
 ```
@@ -78,13 +84,16 @@ pnpm run build
 ## Configuration
 
 ### Site URL
+
 Update `astro.config.mjs` if deploying to a different URL:
+
 ```javascript
 site: 'https://today20092.github.io/video-bitrate-site/',
 base: '/video-bitrate-site/',
 ```
 
 ### Tailwind CSS
+
 Tailwind v4 is configured through `src/styles/globals.css` and the Vite plugin in `astro.config.mjs`.
 
 ## Features
